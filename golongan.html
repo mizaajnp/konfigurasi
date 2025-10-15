@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golongan & Periode | Electron Orbit Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .element-card {
+        transition: all 0.3s ease;
+      }
+      .element-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+      .group-1 {
+        background-color: #3b82f6;
+      }
+      .group-2 {
+        background-color: #10b981;
+      }
+      .group-13 {
+        background-color: #f59e0b;
+      }
+      .group-14 {
+        background-color: #f97316;
+      }
+      .group-15 {
+        background-color: #ef4444;
+      }
+      .group-16 {
+        background-color: #8b5cf6;
+      }
+      .group-17 {
+        background-color: #ec4899;
+      }
+      .group-18 {
+        background-color: #64748b;
+      }
+      .transition-metal {
+        background-color: #14b8a6;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-b from-blue-900 to-blue-800 text-white min-h-screen"
+  >
+    <div class="container mx-auto px-4 py-12">
+      <header class="flex items-center mb-12">
+        <a href="index.html" class="mr-4 text-blue-300 hover:text-white">
+          <i data-feather="arrow-left" class="w-6 h-6"></i>
+        </a>
+        <h1
+          class="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-cyan-200"
+        >
+          Golongan & Periode
+        </h1>
+      </header>
+
+      <div
+        class="bg-blue-800 bg-opacity-50 rounded-xl p-6 mb-12 backdrop-blur-sm"
+      >
+        <h2 class="text-2xl font-semibold mb-6 text-blue-200">
+          Konsep Golongan dan Periode
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div class="bg-blue-700 rounded-xl p-6">
+            <div class="flex items-center mb-4">
+              <div class="bg-blue-600 rounded-full p-3 mr-4">
+                <i data-feather="columns" class="w-6 h-6 text-blue-200"></i>
+              </div>
+              <h3 class="text-xl font-semibold">Golongan (Group)</h3>
+            </div>
+            <p class="text-blue-100">
+              Golongan menunjukkan kolom vertikal dalam tabel periodik.
+              Unsur-unsur dalam golongan yang sama memiliki sifat kimia yang
+              mirip karena memiliki jumlah elektron valensi yang sama.
+            </p>
+            <div class="mt-4 p-3 bg-blue-900 rounded-lg">
+              <p class="text-yellow-200 text-sm">
+                <i data-feather="info" class="w-4 h-4 inline mr-1"></i>
+                Golongan ditentukan oleh jumlah elektron pada kulit terluar
+                (elektron valensi).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-blue-700 rounded-xl p-6">
+            <div class="flex items-center mb-4">
+              <div class="bg-blue-600 rounded-full p-3 mr-4">
+                <i data-feather="rows" class="w-6 h-6 text-blue-200"></i>
+              </div>
+              <h3 class="text-xl font-semibold">Periode (Period)</h3>
+            </div>
+            <p class="text-blue-100">
+              Periode menunjukkan baris horizontal dalam tabel periodik. Nomor
+              periode sama dengan jumlah kulit elektron yang dimiliki atom suatu
+              unsur.
+            </p>
+            <div class="mt-4 p-3 bg-blue-900 rounded-lg">
+              <p class="text-yellow-200 text-sm">
+                <i data-feather="info" class="w-4 h-4 inline mr-1"></i>
+                Periode ditentukan oleh jumlah kulit elektron yang terisi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="bg-blue-800 bg-opacity-50 rounded-xl p-6 mb-12 backdrop-blur-sm"
+      >
+        <h2 class="text-2xl font-semibold mb-6 text-blue-200">
+          Contoh Penentuan Golongan dan Periode
+        </h2>
+
+        <div class="overflow-x-auto mb-8">
+          <table class="w-full text-left rounded-lg overflow-hidden">
+            <thead class="bg-blue-700">
+              <tr>
+                <th class="py-4 px-6 font-semibold">Unsur</th>
+                <th class="py-4 px-6 font-semibold">Konfigurasi</th>
+                <th class="py-4 px-6 font-semibold">Elektron Valensi</th>
+                <th class="py-4 px-6 font-semibold">Jumlah Kulit</th>
+                <th class="py-4 px-6 font-semibold">Golongan</th>
+                <th class="py-4 px-6 font-semibold">Periode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-blue-800 border-b border-blue-700">
+                <td class="py-4 px-6 font-bold">Natrium (Na)</td>
+                <td class="py-4 px-6">2, 8, 1</td>
+                <td class="py-4 px-6">1</td>
+                <td class="py-4 px-6">3</td>
+                <td class="py-4 px-6">IA</td>
+                <td class="py-4 px-6">3</td>
+              </tr>
+              <tr class="bg-blue-800 border-b border-blue-700">
+                <td class="py-4 px-6 font-bold">Kalsium (Ca)</td>
+                <td class="py-4 px-6">2, 8, 8, 2</td>
+                <td class="py-4 px-6">2</td>
+                <td class="py-4 px-6">4</td>
+                <td class="py-4 px-6">IIA</td>
+                <td class="py-4 px-6">4</td>
+              </tr>
+              <tr class="bg-blue-800 border-b border-blue-700">
+                <td class="py-4 px-6 font-bold">Aluminium (Al)</td>
+                <td class="py-4 px-6">2, 8, 3</td>
+                <td class="py-4 px-6">3</td>
+                <td class="py-4 px-6">3</td>
+                <td class="py-4 px-6">IIIA</td>
+                <td class="py-4 px-6">3</td>
+              </tr>
+              <tr class="bg-blue-800 border-b border-blue-700">
+                <td class="py-4 px-6 font-bold">Klor (Cl)</td>
+                <td class="py-4 px-6">2, 8, 7</td>
+                <td class="py-4 px-6">7</td>
+                <td class="py-4 px-6">3</td>
+                <td class="py-4 px-6">VIIA</td>
+                <td class="py-4 px-6">3</td>
+              </tr>
+              <tr class="bg-blue-800">
+                <td class="py-4 px-6 font-bold">Argon (Ar)</td>
+                <td class="py-4 px-6">2, 8, 8</td>
+                <td class="py-4 px-6">8</td>
+                <td class="py-4 px-6">3</td>
+                <td class="py-4 px-6">VIIIA</td>
+                <td class="py-4 px-6">3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-blue-900 rounded-lg p-4">
+          <h3 class="text-lg font-semibold mb-3 text-blue-200">
+            Aturan Khusus:
+          </h3>
+          <ul class="text-blue-100 space-y-2">
+            <li class="flex items-start">
+              <i
+                data-feather="check-circle"
+                class="w-4 h-4 mr-2 mt-0.5 text-green-300"
+              ></i>
+              <span
+                >Unsur dengan elektron valensi 8 (kulit terluar penuh) termasuk
+                golongan VIIIA (Gas Mulia)</span
+              >
+            </li>
+            <li class="flex items-start">
+              <i
+                data-feather="check-circle"
+                class="w-4 h-4 mr-2 mt-0.5 text-green-300"
+              ></i>
+              <span
+                >Unsur transisi memiliki aturan khusus berdasarkan subkulit
+                d</span
+              >
+            </li>
+            <li class="flex items-start">
+              <i
+                data-feather="check-circle"
+                class="w-4 h-4 mr-2 mt-0.5 text-green-300"
+              ></i>
+              <span
+                >Hidrogen (1 elektron) dan Helium (2 elektron) memiliki
+                pengecualian</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="bg-blue-800 bg-opacity-50 rounded-xl p-6 backdrop-blur-sm mb-12"
+      >
+        <h2 class="text-2xl font-semibold mb-6 text-blue-200">
+          Latihan Menentukan Golongan & Periode
+        </h2>
+
+        <div class="mb-6">
+          <label for="elementSelect" class="block text-blue-200 mb-2"
+            >Pilih unsur:</label
+          >
+          <select
+            id="elementSelect"
+            class="w-full bg-blue-900 border border-blue-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">-- Pilih Unsur --</option>
+            <option value="Li">Litium (Li)</option>
+            <option value="Be">Berilium (Be)</option>
+            <option value="B">Boron (B)</option>
+            <option value="C">Karbon (C)</option>
+            <option value="N">Nitrogen (N)</option>
+            <option value="O">Oksigen (O)</option>
+            <option value="F">Fluor (F)</option>
+            <option value="Na">Natrium (Na)</option>
+            <option value="Mg">Magnesium (Mg)</option>
+            <option value="Al">Aluminium (Al)</option>
+            <option value="Si">Silikon (Si)</option>
+            <option value="P">Fosfor (P)</option>
+            <option value="S">Sulfur (S)</option>
+            <option value="Cl">Klor (Cl)</option>
+          </select>
+        </div>
+
+        <button
+          onclick="showElementInfo()"
+          class="bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-lg transition-all mb-6"
+        >
+          Tampilkan Informasi
+        </button>
+
+        <div id="elementInfo" class="hidden bg-blue-900 rounded-lg p-4">
+          <h3 class="text-xl font-semibold mb-2" id="elementName"></h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-blue-200">Konfigurasi Elektron:</p>
+              <p class="font-mono" id="elementConfig"></p>
+            </div>
+            <div>
+              <p class="text-blue-200">Elektron Valensi:</p>
+              <p id="elementValence"></p>
+            </div>
+            <div>
+              <p class="text-blue-200">Golongan:</p>
+              <p id="elementGroup"></p>
+            </div>
+            <div>
+              <p class="text-blue-200">Periode:</p>
+              <p id="elementPeriod"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <a
+          href="pengisian.html"
+          class="flex items-center bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-full transition-all"
+        >
+          <i data-feather="arrow-left" class="w-5 h-5 mr-2"></i>
+          Kembali ke Cara Pengisian
+        </a>
+        <a
+          href="latihan.html"
+          class="flex items-center bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-full transition-all"
+        >
+          Lanjut ke Latihan Soal
+          <i data-feather="arrow-right" class="w-5 h-5 ml-2"></i>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      feather.replace();
+
+      const elementsData = {
+        Li: {
+          name: "Litium (Li)",
+          config: "2, 1",
+          valence: 1,
+          group: "IA",
+          period: 2,
+        },
+        Be: {
+          name: "Berilium (Be)",
+          config: "2, 2",
+          valence: 2,
+          group: "IIA",
+          period: 2,
+        },
+        B: {
+          name: "Boron (B)",
+          config: "2, 3",
+          valence: 3,
+          group: "IIIA",
+          period: 2,
+        },
+        C: {
+          name: "Karbon (C)",
+          config: "2, 4",
+          valence: 4,
+          group: "IVA",
+          period: 2,
+        },
+        N: {
+          name: "Nitrogen (N)",
+          config: "2, 5",
+          valence: 5,
+          group: "VA",
+          period: 2,
+        },
+        O: {
+          name: "Oksigen (O)",
+          config: "2, 6",
+          valence: 6,
+          group: "VIA",
+          period: 2,
+        },
+        F: {
+          name: "Fluor (F)",
+          config: "2, 7",
+          valence: 7,
+          group: "VIIA",
+          period: 2,
+        },
+        Na: {
+          name: "Natrium (Na)",
+          config: "2, 8, 1",
+          valence: 1,
+          group: "IA",
+          period: 3,
+        },
+        Mg: {
+          name: "Magnesium (Mg)",
+          config: "2, 8, 2",
+          valence: 2,
+          group: "IIA",
+          period: 3,
+        },
+        Al: {
+          name: "Aluminium (Al)",
+          config: "2, 8, 3",
+          valence: 3,
+          group: "IIIA",
+          period: 3,
+        },
+        Si: {
+          name: "Silikon (Si)",
+          config: "2, 8, 4",
+          valence: 4,
+          group: "IVA",
+          period: 3,
+        },
+        P: {
+          name: "Fosfor (P)",
+          config: "2, 8, 5",
+          valence: 5,
+          group: "VA",
+          period: 3,
+        },
+        S: {
+          name: "Sulfur (S)",
+          config: "2, 8, 6",
+          valence: 6,
+          group: "VIA",
+          period: 3,
+        },
+        Cl: {
+          name: "Klor (Cl)",
+          config: "2, 8, 7",
+          valence: 7,
+          group: "VIIA",
+          period: 3,
+        },
+      };
+
+      function showElementInfo() {
+        const select = document.getElementById("elementSelect");
+        const elementSymbol = select.value;
+
+        if (elementSymbol === "") {
+          alert("Pilih unsur terlebih dahulu");
+          return;
+        }
+
+        const element = elementsData[elementSymbol];
+        document.getElementById("elementName").textContent = element.name;
+        document.getElementById("elementConfig").textContent = element.config;
+        document.getElementById("elementValence").textContent = element.valence;
+        document.getElementById("elementGroup").textContent = element.group;
+        document.getElementById("elementPeriod").textContent = element.period;
+
+        document.getElementById("elementInfo").classList.remove("hidden");
+      }
+    </script>
+  </body>
+</html>

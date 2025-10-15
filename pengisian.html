@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cara Pengisian Elektron | Electron Orbit Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .step-card {
+        transition: all 0.3s ease;
+      }
+      .step-card:hover {
+        transform: translateY(-5px);
+      }
+      .electron-shell {
+        position: relative;
+        width: 300px;
+        height: 300px;
+      }
+      .electron {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background-color: #60a5fa;
+        border-radius: 50%;
+        transform-origin: center;
+      }
+      @keyframes electronGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 5px #60a5fa;
+        }
+        50% {
+          box-shadow: 0 0 15px #3b82f6;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-b from-blue-900 to-blue-800 text-white min-h-screen"
+  >
+    <div class="container mx-auto px-4 py-12">
+      <header class="flex items-center mb-12">
+        <a href="index.html" class="mr-4 text-blue-300 hover:text-white">
+          <i data-feather="arrow-left" class="w-6 h-6"></i>
+        </a>
+        <h1
+          class="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-cyan-200"
+        >
+          Cara Pengisian Elektron
+        </h1>
+      </header>
+
+      <div
+        class="bg-blue-800 bg-opacity-50 rounded-xl p-6 mb-12 backdrop-blur-sm"
+      >
+        <h2 class="text-2xl font-semibold mb-6 text-blue-200">
+          Langkah-langkah Pengisian Elektron
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div class="step-card bg-blue-700 rounded-xl p-6">
+            <div class="text-blue-300 mb-4">
+              <span
+                class="bg-blue-600 rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold"
+                >1</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold mb-3">Kulit K Pertama</h3>
+            <p class="text-blue-100 text-sm">
+              Isi kulit K (n=1) terlebih dahulu dengan maksimum 2 elektron.
+            </p>
+          </div>
+
+          <div class="step-card bg-blue-700 rounded-xl p-6">
+            <div class="text-blue-300 mb-4">
+              <span
+                class="bg-blue-600 rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold"
+                >2</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold mb-3">Kulit L Kedua</h3>
+            <p class="text-blue-100 text-sm">
+              Jika masih ada elektron, isi kulit L (n=2) dengan maksimum 8
+              elektron.
+            </p>
+          </div>
+
+          <div class="step-card bg-blue-700 rounded-xl p-6">
+            <div class="text-blue-300 mb-4">
+              <span
+                class="bg-blue-600 rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold"
+                >3</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold mb-3">Kulit M Ketiga</h3>
+            <p class="text-blue-100 text-sm">
+              Jika masih ada elektron, isi kulit M (n=3) dengan maksimum 18
+              elektron.
+            </p>
+          </div>
+
+          <div class="step-card bg-blue-700 rounded-xl p-6">
+            <div class="text-blue-300 mb-4">
+              <span
+                class="bg-blue-600 rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold"
+                >4</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold mb-3">Kulit Berikutnya</h3>
+            <p class="text-blue-100 text-sm">
+              Lanjutkan ke kulit N, O, dst sesuai kebutuhan dengan rumus 2n².
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-blue-900 rounded-lg p-4 mb-8">
+          <p class="text-yellow-200 italic">
+            "Ingat! Elektron valensi (kulit terluar) tidak boleh lebih dari 8
+            elektron, kecuali kulit K (maksimal 2 elektron)."
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="bg-blue-800 bg-opacity-50 rounded-xl p-6 mb-12 backdrop-blur-sm"
+      >
+        <h2 class="text-2xl font-semibold mb-6 text-blue-200">
+          Simulator Pengisian Elektron
+        </h2>
+
+        <div class="flex flex-col lg:flex-row items-center gap-8">
+          <div class="w-full lg:w-1/2">
+            <div class="mb-6">
+              <label for="atomicNumber" class="block text-blue-200 mb-2"
+                >Masukkan nomor atom (jumlah elektron):</label
+              >
+              <input
+                type="number"
+                id="atomicNumber"
+                min="1"
+                max="118"
+                class="w-full bg-blue-900 border border-blue-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Contoh: 11 untuk Natrium"
+              />
+            </div>
+            <button
+              onclick="calculateConfiguration()"
+              class="bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-lg transition-all mb-6"
+            >
+              Tentukan Konfigurasi
+            </button>
+
+            <div
+              id="configurationResult"
+              class="hidden bg-blue-900 rounded-lg p-4"
+            >
+              <h3 class="text-lg font-semibold mb-3 text-blue-200">
+                Hasil Konfigurasi:
+              </h3>
+              <div id="configurationText" class="text-xl font-mono mb-3"></div>
+              <div id="periodGroup" class="text-blue-100"></div>
+            </div>
+          </div>
+
+          <div class="w-full lg:w-1/2 flex justify-center">
+            <div class="electron-shell relative">
+              <div
+                class="absolute inset-0 rounded-full border border-blue-400 opacity-30"
+              ></div>
+              <div
+                class="absolute inset-8 rounded-full border border-blue-400 opacity-30"
+              ></div>
+              <div
+                class="absolute inset-16 rounded-full border border-blue-400 opacity-30"
+              ></div>
+              <div
+                class="absolute inset-24 rounded-full border border-blue-400 opacity-30"
+              ></div>
+              <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-yellow-400"
+              ></div>
+              <div id="electronContainer" class="absolute inset-0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="bg-blue-800 bg-opacity-50 rounded-xl p-6 backdrop-blur-sm mb-12"
+      >
+        <h3 class="text-xl font-semibold mb-4 text-blue-200">Contoh Praktis</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-blue-700 rounded-lg p-4">
+            <div class="flex items-center mb-3">
+              <div
+                class="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-3"
+              >
+                Na
+              </div>
+              <h4 class="text-lg font-semibold">Natrium (Z=11)</h4>
+            </div>
+            <div class="text-blue-100 text-sm mb-2">
+              Konfigurasi elektron: <span class="font-bold">2, 8, 1</span>
+            </div>
+            <div class="text-blue-100 text-sm">
+              Kulit K: 2, Kulit L: 8, Kulit M: 1<br />
+              Elektron valensi: 1 → Golongan IA<br />
+              Jumlah kulit: 3 → Periode 3
+            </div>
+          </div>
+
+          <div class="bg-blue-700 rounded-lg p-4">
+            <div class="flex items-center mb-3">
+              <div
+                class="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-3"
+              >
+                Cl
+              </div>
+              <h4 class="text-lg font-semibold">Klor (Z=17)</h4>
+            </div>
+            <div class="text-blue-100 text-sm mb-2">
+              Konfigurasi elektron: <span class="font-bold">2, 8, 7</span>
+            </div>
+            <div class="text-blue-100 text-sm">
+              Kulit K: 2, Kulit L: 8, Kulit M: 7<br />
+              Elektron valensi: 7 → Golongan VIIA<br />
+              Jumlah kulit: 3 → Periode 3
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <a
+          href="tabel.html"
+          class="flex items-center bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-full transition-all"
+        >
+          <i data-feather="arrow-left" class="w-5 h-5 mr-2"></i>
+          Kembali ke Tabel Kulit
+        </a>
+        <a
+          href="golongan.html"
+          class="flex items-center bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-full transition-all"
+        >
+          Lanjut ke Golongan & Periode
+          <i data-feather="arrow-right" class="w-5 h-5 ml-2"></i>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      feather.replace();
+
+      // 🧩 Data konfigurasi valid berdasarkan kulit Bohr (Anda bisa lengkapi sampai 118)
+      // Format: nomor atom : [jumlah elektron per kulit dari K ke N dst]
+      const configData = {
+        1: [1],
+        2: [2],
+        3: [2, 1],
+        4: [2, 2],
+        5: [2, 3],
+        6: [2, 4],
+        7: [2, 5],
+        8: [2, 6],
+        9: [2, 7],
+        10: [2, 8],
+        11: [2, 8, 1],
+        12: [2, 8, 2],
+        13: [2, 8, 3],
+        14: [2, 8, 4],
+        15: [2, 8, 5],
+        16: [2, 8, 6],
+        17: [2, 8, 7],
+        18: [2, 8, 8],
+        19: [2, 8, 8, 1],
+        20: [2, 8, 8, 2],
+        21: [transisi],
+        22: [transisi],
+        23: [transisi],
+        24: [transisi],
+        25: [transisi],
+        26: [transisi],
+        // lanjutkan sesuai tabel Bohr Anda ...
+      };
+
+      function calculateConfiguration() {
+        const atomicNumber = parseInt(
+          document.getElementById("atomicNumber").value
+        );
+        if (isNaN(atomicNumber) || atomicNumber < 1 || atomicNumber > 118) {
+          alert("Masukkan nomor atom antara 1–118");
+          return;
+        }
+
+        // 🔍 Ambil data konfigurasi dari configData
+        const shells = configData[atomicNumber];
+        if (!shells) {
+          alert("Data konfigurasi belum dimasukkan untuk atom ini.");
+          return;
+        }
+
+        // --- tampilkan teks hasil ---
+        const configText = shells.join(", ");
+        document.getElementById("configurationText").textContent = configText;
+
+        const period = shells.length;
+        const valence = shells[shells.length - 1];
+
+        let groupText = valence === 8 ? "VIIIA (Gas Mulia)" : `${valence}A`;
+        document.getElementById("periodGroup").innerHTML =
+          `Jumlah kulit: ${period} → Periode ${period}<br>` +
+          `Elektron valensi: ${valence} → Golongan ${groupText}`;
+        document
+          .getElementById("configurationResult")
+          .classList.remove("hidden");
+
+        // --- Visualisasi ---
+        const container = document.getElementById("electronContainer");
+        container.innerHTML = "";
+
+        const box = 300; // ukuran wadah .electron-shell
+        const cx = box / 2;
+        const cy = box / 2;
+        const maxRadius = 120; // jarak orbit terluar
+        const step = maxRadius / shells.length; // jarak antar kulit
+
+        for (let i = 0; i < shells.length; i++) {
+          const radius = step * (i + 1);
+          const count = shells[i];
+          const angleStep = (2 * Math.PI) / count;
+
+          for (let j = 0; j < count; j++) {
+            const angle = j * angleStep;
+            const x = cx + radius * Math.cos(angle);
+            const y = cy + radius * Math.sin(angle);
+
+            const e = document.createElement("div");
+            e.className = "electron";
+            e.style.position = "absolute";
+            e.style.left = x - 6 + "px";
+            e.style.top = y - 6 + "px";
+            e.style.animation = "electronGlow 2s infinite";
+            container.appendChild(e);
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

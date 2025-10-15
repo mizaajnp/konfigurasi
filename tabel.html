@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabel Kulit Elektron | Electron Orbit Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .table-row:hover {
+        background-color: rgba(59, 130, 246, 0.5);
+        transform: scale(1.01);
+      }
+      .highlight {
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          background-color: rgba(96, 165, 250, 0.3);
+        }
+        50% {
+          background-color: rgba(59, 130, 246, 0.6);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-b from-blue-900 to-blue-800 text-white min-h-screen"
+  >
+    <div class="container mx-auto px-4 py-12">
+      <header class="flex items-center mb-12">
+        <a href="index.html" class="mr-4 text-blue-300 hover:text-white">
+          <i data-feather="arrow-left" class="w-6 h-6"></i>
+        </a>
+        <h1
+          class="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-cyan-200"
+        >
+          Tabel Kulit Elektron
+        </h1>
+      </header>
+
+      <div
+        class="bg-blue-800 bg-opacity-50 rounded-xl p-6 mb-12 backdrop-blur-sm"
+      >
+        <div class="mb-8">
+          <h2 class="text-2xl font-semibold mb-4 text-blue-200">
+            Jumlah Maksimum Elektron per Kulit
+          </h2>
+          <p class="text-blue-100 mb-6">
+            Berdasarkan teori Bohr, jumlah maksimum elektron yang dapat
+            menempati suatu kulit atom memenuhi rumus:
+          </p>
+          <div class="bg-blue-900 rounded-lg p-4 inline-block mb-6">
+            <span class="text-2xl font-mono">2n²</span>
+          </div>
+          <p class="text-blue-100">
+            dimana <span class="font-bold">n</span> adalah nomor kulit (1 untuk
+            K, 2 untuk L, dst).
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left rounded-lg overflow-hidden">
+            <thead class="bg-blue-700">
+              <tr>
+                <th class="py-4 px-6 font-semibold">Nama Kulit</th>
+                <th class="py-4 px-6 font-semibold">Nomor Kulit (n)</th>
+                <th class="py-4 px-6 font-semibold">Maksimum Elektron (2n²)</th>
+                <th class="py-4 px-6 font-semibold">Subkulit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                class="table-row bg-blue-800 border-b border-blue-700 transition-all duration-200"
+              >
+                <td class="py-4 px-6 font-bold">K</td>
+                <td class="py-4 px-6">1</td>
+                <td class="py-4 px-6">2 × 1² = 2</td>
+                <td class="py-4 px-6">1s</td>
+              </tr>
+              <tr
+                class="table-row bg-blue-800 border-b border-blue-700 transition-all duration-200"
+              >
+                <td class="py-4 px-6 font-bold">L</td>
+                <td class="py-4 px-6">2</td>
+                <td class="py-4 px-6">2 × 2² = 8</td>
+                <td class="py-4 px-6">2s, 2p</td>
+              </tr>
+              <tr
+                class="table-row bg-blue-800 border-b border-blue-700 transition-all duration-200"
+              >
+                <td class="py-4 px-6 font-bold">M</td>
+                <td class="py-4 px-6">3</td>
+                <td class="py-4 px-6">2 × 3² = 18</td>
+                <td class="py-4 px-6">3s, 3p, 3d</td>
+              </tr>
+              <tr
+                class="table-row bg-blue-800 border-b border-blue-700 transition-all duration-200"
+              >
+                <td class="py-4 px-6 font-bold">N</td>
+                <td class="py-4 px-6">4</td>
+                <td class="py-4 px-6">2 × 4² = 32</td>
+                <td class="py-4 px-6">4s, 4p, 4d, 4f</td>
+              </tr>
+              <tr
+                class="table-row bg-blue-800 transition-all duration-200 highlight"
+              >
+                <td class="py-4 px-6 font-bold">O</td>
+                <td class="py-4 px-6">5</td>
+                <td class="py-4 px-6">2 × 5² = 50</td>
+                <td class="py-4 px-6">5s, 5p, 5d, 5f, 5g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div class="bg-blue-800 bg-opacity-50 rounded-xl p-6 backdrop-blur-sm">
+          <h3 class="text-xl font-semibold mb-4 text-blue-200">
+            Elektron Valensi
+          </h3>
+          <p class="text-blue-100 mb-4">
+            Elektron valensi adalah elektron yang berada pada kulit terluar
+            atom. Jumlah elektron valensi menentukan sifat kimia unsur.
+          </p>
+          <div class="bg-blue-900 rounded-lg p-4">
+            <p class="text-yellow-200 italic">
+              "Elektron valensi pada kulit terluar tidak boleh melebihi 8
+              elektron (aturan oktet), kecuali untuk kulit pertama (maksimal 2
+              elektron)."
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-blue-800 bg-opacity-50 rounded-xl p-6 backdrop-blur-sm">
+          <h3 class="text-xl font-semibold mb-4 text-blue-200">
+            Kalkulator Elektron
+          </h3>
+          <div class="mb-4">
+            <label for="shellNumber" class="block text-blue-200 mb-2"
+              >Masukkan nomor kulit (n):</label
+            >
+            <input
+              type="number"
+              id="shellNumber"
+              min="1"
+              max="7"
+              class="w-full bg-blue-900 border border-blue-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+          <button
+            onclick="calculateElectrons()"
+            class="bg-blue-600 hover:bg-blue-500 text-white font-medium py-2 px-4 rounded-lg transition-all"
+          >
+            Hitung Maksimum Elektron
+          </button>
+          <div id="result" class="mt-4 p-4 bg-blue-900 rounded-lg hidden">
+            <p class="text-green-300 font-medium"></p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="bg-blue-800 bg-opacity-50 rounded-xl p-6 backdrop-blur-sm mb-12"
+      >
+        <h3 class="text-xl font-semibold mb-4 text-blue-200">Contoh Unsur</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-blue-700 rounded-lg p-4">
+            <div class="text-blue-200 mb-2 text-sm">Natrium (Na)</div>
+            <div class="text-xl font-bold">2, 8, 1</div>
+            <div class="text-xs text-blue-300 mt-1">11 elektron</div>
+          </div>
+          <div class="bg-blue-700 rounded-lg p-4">
+            <div class="text-blue-200 mb-2 text-sm">Klor (Cl)</div>
+            <div class="text-xl font-bold">2, 8, 7</div>
+            <div class="text-xs text-blue-300 mt-1">17 elektron</div>
+          </div>
+          <div class="bg-blue-700 rounded-lg p-4">
+            <div class="text-blue-200 mb-2 text-sm">Kalsium (Ca)</div>
+            <div class="text-xl font-bold">2, 8, 8, 2</div>
+            <div class="text-xs text-blue-300 mt-1">20 elektron</div>
+          </div>
+          <div class="bg-blue-700 rounded-lg p-4">
+            <div class="text-blue-200 mb-2 text-sm">Argon (Ar)</div>
+            <div class="text-xl font-bold">2, 8, 8</div>
+            <div class="text-xs text-blue-300 mt-1">18 elektron</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <a
+          href="pengertian.html"
+          class="flex items-center bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-full transition-all"
+        >
+          <i data-feather="arrow-left" class="w-5 h-5 mr-2"></i>
+          Kembali ke Pengertian
+        </a>
+        <a
+          href="pengisian.html"
+          class="flex items-center bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-full transition-all"
+        >
+          Lanjut ke Cara Pengisian
+          <i data-feather="arrow-right" class="w-5 h-5 ml-2"></i>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      feather.replace();
+
+      function calculateElectrons() {
+        const n = document.getElementById("shellNumber").value;
+        if (n >= 1 && n <= 7) {
+          const maxElectrons = 2 * Math.pow(n, 2);
+          const resultDiv = document.getElementById("result");
+          resultDiv.querySelector(
+            "p"
+          ).textContent = `Kulit ke-${n} dapat menampung maksimum ${maxElectrons} elektron`;
+          resultDiv.classList.remove("hidden");
+
+          // Highlight corresponding row in table
+          document.querySelectorAll(".table-row").forEach((row) => {
+            row.classList.remove("highlight");
+            if (
+              row.querySelector("td:nth-child(2)").textContent === n.toString()
+            ) {
+              row.classList.add("highlight");
+            }
+          });
+        } else {
+          alert("Masukkan nomor kulit antara 1-7");
+        }
+      }
+    </script>
+  </body>
+</html>

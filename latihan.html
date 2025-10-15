@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan Soal | Electron Orbit Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .question-card {
+        transition: all 0.3s ease;
+      }
+      .question-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      .option:hover {
+        background-color: rgba(59, 130, 246, 0.3);
+      }
+      .correct {
+        background-color: rgba(16, 185, 129, 0.3);
+        border-left: 4px solid #10b981;
+      }
+      .incorrect {
+        background-color: rgba(239, 68, 68, 0.3);
+        border-left: 4px solid #ef4444;
+      }
+      .explanation {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .explanation.show {
+        max-height: 500px;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-gradient-to-b from-blue-900 to-blue-800 text-white min-h-screen"
+  >
+    <div class="container mx-auto px-4 py-12">
+      <header class="flex items-center mb-12">
+        <a href="index.html" class="mr-4 text-blue-300 hover:text-white">
+          <i data-feather="arrow-left" class="w-6 h-6"></i>
+        </a>
+        <h1
+          class="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-cyan-200"
+        >
+          Latihan Soal
+        </h1>
+      </header>
+
+      <div
+        class="bg-blue-800 bg-opacity-50 rounded-xl p-6 backdrop-blur-sm mb-12"
+      >
+        <h2 class="text-2xl font-semibold mb-6 text-blue-200">
+          Tes Pemahaman Anda
+        </h2>
+        <p class="text-blue-100 mb-8">
+          Jawablah pertanyaan berikut untuk menguji pemahaman Anda tentang
+          konfigurasi elektron model Bohr.
+        </p>
+
+        <div class="space-y-8">
+          <!-- ===== SOAL 1 ===== -->
+          <div id="question1" class="question-card bg-blue-700 rounded-xl p-6">
+            <div class="flex items-start mb-4">
+              <span
+                class="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 font-bold"
+                >1</span
+              >
+              <h3 class="text-lg font-semibold flex-1">
+                Suatu atom memiliki konfigurasi elektron 2, 8, 7. Tentukan
+                golongan dan periodenya!
+              </h3>
+            </div>
+
+            <div class="ml-12 space-y-3">
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(1, 'a')"
+              >
+                A. Golongan VIIA, Periode 3
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(1, 'b')"
+              >
+                B. Golongan VIIB, Periode 3
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(1, 'c')"
+              >
+                C. Golongan VIIA, Periode 2
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(1, 'd')"
+              >
+                D. Golongan IA, Periode 3
+              </div>
+            </div>
+
+            <div
+              id="explanation1"
+              class="explanation mt-4 ml-12 bg-blue-800 rounded-lg p-4"
+            >
+              <p>
+                Konfigurasi 2,8,7 menunjukkan: Periode 3 dan Golongan VIIA →
+                Unsur Klor (Cl).
+              </p>
+            </div>
+          </div>
+
+          <!-- ===== SOAL 2 ===== -->
+          <div id="question2" class="question-card bg-blue-700 rounded-xl p-6">
+            <div class="flex items-start mb-4">
+              <span
+                class="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 font-bold"
+                >2</span
+              >
+              <h3 class="text-lg font-semibold flex-1">
+                Atom dengan nomor atom 15 memiliki konfigurasi elektron:
+              </h3>
+            </div>
+
+            <div class="ml-12 space-y-3">
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(2, 'a')"
+              >
+                A. 2, 8, 5
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(2, 'b')"
+              >
+                B. 2, 8, 4, 1
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(2, 'c')"
+              >
+                C. 2, 8, 8
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(2, 'd')"
+              >
+                D. 2, 8, 7
+              </div>
+            </div>
+
+            <div
+              id="explanation2"
+              class="explanation mt-4 ml-12 bg-blue-800 rounded-lg p-4"
+            >
+              <p>Nomor atom 15 (Fosfor) memiliki konfigurasi 2,8,5.</p>
+            </div>
+          </div>
+
+          <!-- ===== SOAL 3 ===== -->
+          <div id="question3" class="question-card bg-blue-700 rounded-xl p-6">
+            <div class="flex items-start mb-4">
+              <span
+                class="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 font-bold"
+                >3</span
+              >
+              <h3 class="text-lg font-semibold flex-1">
+                Unsur dengan elektron valensi sama dengan Natrium (Na) adalah:
+              </h3>
+            </div>
+
+            <div class="ml-12 space-y-3">
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(3, 'a')"
+              >
+                A. Litium (Li)
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(3, 'b')"
+              >
+                B. Magnesium (Mg)
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(3, 'c')"
+              >
+                C. Aluminium (Al)
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(3, 'd')"
+              >
+                D. Klor (Cl)
+              </div>
+            </div>
+
+            <div
+              id="explanation3"
+              class="explanation mt-4 ml-12 bg-blue-800 rounded-lg p-4"
+            >
+              <p>Na memiliki 1 elektron valensi → sama seperti Li.</p>
+            </div>
+          </div>
+
+          <!-- ===== SOAL 4 ===== -->
+          <div id="question4" class="question-card bg-blue-700 rounded-xl p-6">
+            <div class="flex items-start mb-4">
+              <span
+                class="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 font-bold"
+                >4</span
+              >
+              <h3 class="text-lg font-semibold flex-1">
+                Unsur dengan konfigurasi 2,8,8 termasuk:
+              </h3>
+            </div>
+
+            <div class="ml-12 space-y-3">
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(4, 'a')"
+              >
+                A. Golongan VIIIA (Gas Mulia)
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(4, 'b')"
+              >
+                B. Golongan IA (Alkali)
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(4, 'c')"
+              >
+                C. Golongan IIA
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(4, 'd')"
+              >
+                D. Golongan VIIA
+              </div>
+            </div>
+
+            <div
+              id="explanation4"
+              class="explanation mt-4 ml-12 bg-blue-800 rounded-lg p-4"
+            >
+              <p>2,8,8 → kulit penuh → Gas Mulia (Argon, Ar).</p>
+            </div>
+          </div>
+
+          <!-- ===== SOAL 5 ===== -->
+          <div id="question5" class="question-card bg-blue-700 rounded-xl p-6">
+            <div class="flex items-start mb-4">
+              <span
+                class="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-4 font-bold"
+                >5</span
+              >
+              <h3 class="text-lg font-semibold flex-1">
+                Berapa maksimum elektron dalam kulit M (n=3)?
+              </h3>
+            </div>
+
+            <div class="ml-12 space-y-3">
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(5, 'a')"
+              >
+                A. 2
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(5, 'b')"
+              >
+                B. 8
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(5, 'c')"
+              >
+                C. 18
+              </div>
+              <div
+                class="option p-3 rounded-lg cursor-pointer"
+                onclick="checkAnswer(5, 'd')"
+              >
+                D. 32
+              </div>
+            </div>
+
+            <div
+              id="explanation5"
+              class="explanation mt-4 ml-12 bg-blue-800 rounded-lg p-4"
+            >
+              <p>2n² = 2×3² = 18 → maksimum 18 elektron.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // URL Web App Apps Script Anda (sudah Anda berikan)
+      const url =
+        "https://script.google.com/macros/s/AKfycbw9khRplI3ETHGNs6ss50mqTYGFeuaMAJjmKSj4N_NndARFOf2UTOPKw255bIuhc2au/exec";
+
+      feather.replace();
+
+      // Kunci jawaban
+      const correctAnswers = { 1: "a", 2: "a", 3: "a", 4: "a", 5: "c" };
+
+      // Menyimpan jawaban user & status sudah dijawab
+      const userAnswers = {};
+      const answered = {}; // answered[questionNumber] = true setelah dijawab
+
+      // Helper: indeks huruf (a->0, b->1, ...)
+      function getOptionIndex(letter) {
+        return ["a", "b", "c", "d"].indexOf((letter || "").toLowerCase());
+      }
+
+      // Hitung skor
+      function hitungSkor() {
+        let skor = 0;
+        for (let i = 1; i <= Object.keys(correctAnswers).length; i++) {
+          if (userAnswers[i] === correctAnswers[i]) skor++;
+        }
+        return skor;
+      }
+
+      // Kirim ke Google Sheets (pakai form-urlencoded agar tidak memicu preflight)
+      async function kirimKeSheets(nama, skor, jawaban) {
+        const payload = { nama, skor, jawaban };
+        const body = new URLSearchParams();
+        body.append("data", JSON.stringify(payload));
+
+        try {
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+            },
+            body: body.toString(),
+          });
+          const txt = await resp.text();
+          console.log("Server response:", txt);
+        } catch (err) {
+          console.error("Gagal kirim data:", err);
+        }
+      }
+
+      // Fungsi utama perbaikan: checkAnswer yang andal
+      function checkAnswer(questionNumber, selectedOption) {
+        // Jika soal sudah dijawab sebelumnya, abaikan klik berikutnya
+        if (answered[questionNumber]) return;
+
+        const qEl = document.getElementById(`question${questionNumber}`);
+        if (!qEl) {
+          console.warn(`Elemen #question${questionNumber} tidak ditemukan`);
+          return;
+        }
+
+        // Ambil semua elemen opsi (urut sesuai DOM)
+        const optionEls = Array.from(qEl.querySelectorAll(".option"));
+        if (optionEls.length === 0) {
+          console.warn(`Tidak ada .option di #question${questionNumber}`);
+          return;
+        }
+
+        // Fungsi bantu: cari elemen opsi berdasarkan huruf ('a','b',..)
+        function findOptionElement(letter) {
+          const idx = getOptionIndex(letter);
+          // coba cari dengan pola teks (mis: "A." atau "A ") -> aman terhadap format
+          const uppercase = (letter || "").toUpperCase();
+          const byText = optionEls.find((el) => {
+            const t = el.textContent.trim().toUpperCase();
+            return (
+              t.startsWith(uppercase + ".") ||
+              t.startsWith(uppercase + " ") ||
+              t.startsWith(uppercase + ")") ||
+              t.charAt(0) === uppercase
+            );
+          });
+          return byText || optionEls[idx] || null;
+        }
+
+        const correctLetter = correctAnswers[questionNumber];
+        const selectedEl = findOptionElement(selectedOption);
+        const correctEl = findOptionElement(correctLetter);
+
+        // Reset kelas warna untuk soal ini
+        optionEls.forEach((el) => {
+          el.classList.remove("correct", "incorrect");
+          // nonaktifkan pointer default sementara (untuk menghindari double click)
+        });
+
+        // Tandai jawaban
+        if (selectedOption === correctLetter) {
+          if (selectedEl) selectedEl.classList.add("correct");
+        } else {
+          if (selectedEl) selectedEl.classList.add("incorrect");
+          if (correctEl) correctEl.classList.add("correct");
+        }
+
+        // Simpan jawaban & set answered flag
+        userAnswers[questionNumber] = selectedOption;
+        answered[questionNumber] = true;
+
+        // Tampilkan pembahasan (jika ada)
+        const explanation =
+          qEl.querySelector(".explanation") ||
+          document.getElementById(`explanation${questionNumber}`);
+        if (explanation) explanation.classList.add("show");
+
+        // Disable klik lebih lanjut pada opsi soal ini (agar tidak bisa diganti)
+        optionEls.forEach((el) => {
+          el.style.pointerEvents = "none";
+        });
+
+        // Jika semua soal sudah dijawab -> kirim ke Sheets
+        const totalQuestions = Object.keys(correctAnswers).length;
+        const allAnswered = Array.from(
+          { length: totalQuestions },
+          (_, i) => i + 1
+        ).every((n) => answered[n]);
+        if (allAnswered) {
+          // delay kecil supaya UI perubahan warna terlihat dulu
+          setTimeout(() => {
+            const nama = prompt("Masukkan nama Anda:") || "Anonim";
+            const skor = hitungSkor();
+            const jawabanArray = [];
+            for (let i = 1; i <= totalQuestions; i++)
+              jawabanArray.push(userAnswers[i] || "");
+            kirimKeSheets(nama, skor, jawabanArray);
+            alert(`Terima kasih ${nama}! Skor Anda: ${skor}/${totalQuestions}`);
+          }, 500);
+        }
+      }
+    </script>
+  </body>
+</html>

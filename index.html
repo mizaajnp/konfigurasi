@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electron Orbit Explorer | Model Bohr Atom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .electron-animation {
+        transition: all 0.3s ease;
+      }
+      .electron-animation:hover {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 8px rgba(56, 182, 255, 0.6));
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-b from-blue-900 to-blue-800 text-white min-h-screen"
+  >
+    <div id="vanta-bg" class="fixed inset-0 z-0"></div>
+    <div class="relative z-10 container mx-auto px-4 py-12">
+      <header class="text-center mb-16">
+        <h1
+          class="text-4xl md:text-6xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-cyan-200"
+        >
+          Konfigurasi Elektron Berdasarkan Kulit
+        </h1>
+        <h2 class="text-xl md:text-2xl text-blue-200">
+          Pemahaman Elektron dalam Kulit Atom untuk Menentukan Golongan dan
+          Periode Unsur
+        </h2>
+      </header>
+
+      <div class="flex justify-center mb-20">
+        <div class="relative w-64 h-64 md:w-80 md:h-80">
+          <!-- Bohr Model Animation -->
+          <div
+            class="absolute inset-0 rounded-full border-2 border-blue-400 animate-spin-slow"
+          ></div>
+          <div
+            class="absolute inset-8 rounded-full border-2 border-blue-300 animate-spin-medium"
+          ></div>
+          <div
+            class="absolute inset-16 rounded-full border-2 border-blue-200 animate-spin-fast"
+          ></div>
+
+          <!-- Nucleus -->
+          <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-yellow-400 shadow-lg"
+          ></div>
+
+          <!-- Electrons -->
+          <div
+            class="electron-animation absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-blue-400 shadow-lg"
+          ></div>
+          <div
+            class="electron-animation absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-blue-400 shadow-lg"
+          ></div>
+          <div
+            class="electron-animation absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-6 h-6 rounded-full bg-blue-400 shadow-lg"
+          ></div>
+          <div
+            class="electron-animation absolute top-1/2 left-0 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-blue-400 shadow-lg"
+          ></div>
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-4xl mx-auto"
+      >
+        <a
+          href="pengertian.html"
+          class="bg-blue-700 hover:bg-blue-600 rounded-lg p-6 text-center transition-all transform hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="text-blue-200 mb-4">
+            <i data-feather="book" class="w-10 h-10 mx-auto"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Pengertian</h3>
+        </a>
+        <a
+          href="tabel.html"
+          class="bg-blue-700 hover:bg-blue-600 rounded-lg p-6 text-center transition-all transform hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="text-blue-200 mb-4">
+            <i data-feather="grid" class="w-10 h-10 mx-auto"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Tabel Kulit</h3>
+        </a>
+        <a
+          href="pengisian.html"
+          class="bg-blue-700 hover:bg-blue-600 rounded-lg p-6 text-center transition-all transform hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="text-blue-200 mb-4">
+            <i data-feather="layers" class="w-10 h-10 mx-auto"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Cara Pengisian</h3>
+        </a>
+        <a
+          href="golongan.html"
+          class="bg-blue-700 hover:bg-blue-600 rounded-lg p-6 text-center transition-all transform hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="text-blue-200 mb-4">
+            <i data-feather="list" class="w-10 h-10 mx-auto"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Golongan & Periode</h3>
+        </a>
+        <a
+          href="latihan.html"
+          class="bg-blue-700 hover:bg-blue-600 rounded-lg p-6 text-center transition-all transform hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="text-blue-200 mb-4">
+            <i data-feather="edit-3" class="w-10 h-10 mx-auto"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Latihan Soal</h3>
+        </a>
+      </div>
+
+      <footer class="mt-20 text-center text-blue-300 text-sm">
+        <p>© 2023 Electron Orbit Explorer | Edukasi Kimia Kelas X</p>
+      </footer>
+    </div>
+
+    <script>
+      feather.replace();
+      VANTA.GLOBE({
+        el: "#vanta-bg",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.0,
+        minWidth: 200.0,
+        scale: 1.0,
+        scaleMobile: 1.0,
+        color: 0x3b82f6,
+        backgroundColor: 0x111827,
+        size: 0.8,
+      });
+
+      // Slow spin animation
+      const animateSpin = () => {
+        document.querySelector(".animate-spin-slow").style.animation =
+          "spin 20s linear infinite";
+        document.querySelector(".animate-spin-medium").style.animation =
+          "spin 15s linear infinite";
+        document.querySelector(".animate-spin-fast").style.animation =
+          "spin 10s linear infinite";
+      };
+
+      // Add keyframes for spin animation
+      const style = document.createElement("style");
+      style.innerHTML = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+      document.head.appendChild(style);
+
+      animateSpin();
+    </script>
+  </body>
+</html>
